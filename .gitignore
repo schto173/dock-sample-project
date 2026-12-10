@@ -1,13 +1,5 @@
-# Secrets: never upload these to GitHub
+# Never upload passwords or secrets to GitHub.
 .env
-*.env
-!.env.example
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
 
 # Editors and operating systems
 .vscode/
@@ -15,6 +7,3 @@ venv/
 .DS_Store
 Thumbs.db
 *.swp
-
-# Logs
-*.log

@@ -1,9 +1,0 @@
-.env
-*.env
-.venv
-venv
-__pycache__
-*.pyc
-compose.yaml
-README.md
-.DS_Store
