@@ -154,6 +154,6 @@ instead of Steps 4 and 5 (and for updates, after `git pull`).
 
 ## Help
 
-- Wiki: https://wiki.dock.foxi.lu/
+- The **Help** page on the dock.foxi.lu dashboard explains the basics.
 - Stuck? Copy the **exact** error message and the command you ran, and ask
   your teacher.
