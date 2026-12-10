@@ -1,0 +1,15 @@
+# Files that should NOT be copied into the image.
+# Smaller image, faster build, and no secrets inside the image.
+.git
+.github
+.env
+*.env
+README.md
+compose.yaml
+deploy/
+flask-app/
+**/__pycache__
+**/*.pyc
+.vscode
+.idea
+.DS_Store

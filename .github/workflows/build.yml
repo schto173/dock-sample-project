@@ -1,0 +1,46 @@
+# Checks on every push that both images still build and answer on /health.
+# You can see the result in the "Actions" tab of your repository.
+name: Build check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Same Ubuntu and podman version as dock.foxi.lu.
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - { name: static, dir: . }
+          - { name: flask, dir: flask-app }
+    name: ${{ matrix.app.name }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Build the image
+        working-directory: ${{ matrix.app.dir }}
+        run: podman build --format docker -t test-${{ matrix.app.name }} .
+
+      - name: Start the container
+        run: |
+          podman run -d --name test -p 127.0.0.1:8080:8080 \
+            -e SECRET_KEY=ci-only test-${{ matrix.app.name }}
+
+      - name: Check that it answers
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8080/health; then
+              curl -fsS http://127.0.0.1:8080/ > /dev/null && echo "Page OK"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "The app did not answer. Logs:"
+          podman logs test
+          exit 1

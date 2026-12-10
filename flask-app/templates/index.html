@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <p class="badge">Flask is running</p>
+    <h1>{{ title }}</h1>
+    {% if now %}
+      <p>The server time is <strong>{{ now }}</strong>. Reload the page and it changes:
+        this page is made by Python every time someone visits.</p>
+    {% endif %}
+    <p>Try <a href="{{ url_for('hello', name='world') }}">/hello/world</a>
+      or change the name in the address bar.</p>
+    <p class="small">Edit <code>app.py</code> and <code>templates/index.html</code> to make it yours.</p>
+  </main>
+</body>
+</html>

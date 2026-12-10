@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------
+# Containerfile for the FLASK (Python) version.
+# ---------------------------------------------------------------
+
+# 1. Pinned, small ("slim") Python image, full name so podman never guesses.
+FROM docker.io/library/python:3.14-slim-trixie
+
+# 2. Good defaults for Python in containers:
+#    no .pyc files, logs appear at once, pip keeps no cache.
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+# 3. Create a normal user to run the app (never run as root).
+RUN useradd --create-home --uid 10001 app
+
+# 4. Install the Python packages FIRST. Podman remembers this step,
+#    so when you only change your code, the next build is much faster.
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# 5. Now copy your code. It stays owned by root, so the app
+#    cannot change its own files (safer).
+COPY . .
+
+# 6. From here on, everything runs as the normal user.
+USER app
+
+# 7. The app listens on port 8080 INSIDE the container.
+EXPOSE 8080
+
+# 8. Health check (needs "podman build --format docker", see README).
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)" || exit 1
+
+# 9. Start the app with gunicorn, a real web server for Python.
+#    (Never use "flask run" or debug mode on a public server.)
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "--access-logfile", "-", "app:app"]

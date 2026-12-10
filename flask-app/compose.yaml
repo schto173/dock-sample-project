@@ -1,0 +1,17 @@
+# Start with:  podman-compose up -d --build
+# Settings come from ".env" (copy .env.example first).
+services:
+  web:
+    build: .
+    image: localhost/myflask
+    container_name: myflask
+    env_file: .env
+    ports:
+      - "127.0.0.1:${PORT}:8080"
+    restart: always
+    # Same health check as in the Containerfile (compose builds skip it).
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)\" || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3

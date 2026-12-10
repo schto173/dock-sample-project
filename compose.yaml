@@ -1,0 +1,22 @@
+# ---------------------------------------------------------------
+# compose.yaml: the same as the "podman run" command in the README,
+# but written down in a file. Start it with:
+#     podman-compose up -d --build
+# Your port comes from the file ".env" (copy .env.example first).
+# ---------------------------------------------------------------
+services:
+  web:
+    build: .
+    image: localhost/mysite
+    container_name: mysite
+    # YOUR port on the server : port 8080 inside the container.
+    # "127.0.0.1" = only reachable through your https address, not directly.
+    ports:
+      - "127.0.0.1:${PORT}:8080"
+    restart: always
+    # Same health check as in the Containerfile (compose builds skip it).
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
