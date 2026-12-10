@@ -7,7 +7,7 @@ services:
     container_name: myflask
     env_file: .env
     ports:
-      - "127.0.0.1:${PORT}:8080"
+      - "${PORT}:8080"
     restart: always
     # Same health check as in the Containerfile (compose builds skip it).
     healthcheck:

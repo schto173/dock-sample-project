@@ -21,7 +21,7 @@ Description=My website (dock.foxi.lu sample project)
 [Container]
 Image=localhost/mysite:latest
 ContainerName=mysite
-PublishPort=127.0.0.1:YOUR-PORT:8080
+PublishPort=YOUR-PORT:8080
 # For the Flask version, also load your settings:
 # EnvironmentFile=%h/mysite/flask-app/.env
 

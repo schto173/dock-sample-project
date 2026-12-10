@@ -10,9 +10,8 @@ services:
     image: localhost/mysite
     container_name: mysite
     # YOUR port on the server : port 8080 inside the container.
-    # "127.0.0.1" = only reachable through your https address, not directly.
     ports:
-      - "127.0.0.1:${PORT}:8080"
+      - "${PORT}:8080"
     restart: always
     # Same health check as in the Containerfile (compose builds skip it).
     healthcheck:

@@ -23,7 +23,7 @@ cp .env.example .env
 nano .env                       # set PORT and SECRET_KEY
 podman build --format docker -t myflask .
 podman rm -f myflask            # only needed if it ran before
-podman run -d --name myflask --restart=always --env-file .env -p 127.0.0.1:YOUR-PORT:8080 localhost/myflask
+podman run -d --name myflask --restart=always --env-file .env -p YOUR-PORT:8080 localhost/myflask
 curl http://127.0.0.1:YOUR-PORT/health
 ```
 

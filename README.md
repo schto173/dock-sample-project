@@ -110,7 +110,7 @@ The first build downloads the base image and takes a minute. It ends with
 ### Step 5: Start the container
 
 ```bash
-podman run -d --name mysite --restart=always -p 127.0.0.1:YOUR-PORT:8080 localhost/mysite
+podman run -d --name mysite --restart=always -p YOUR-PORT:8080 localhost/mysite
 ```
 
 What this means:
@@ -118,9 +118,8 @@ What this means:
 - `-d` runs it in the background.
 - `--name mysite` names the container, so you can stop or restart it later.
 - `--restart=always` starts it again if it crashes.
-- `-p 127.0.0.1:YOUR-PORT:8080` connects **your port** on the server to
+- `-p YOUR-PORT:8080` connects **your port** on the server to
   **port 8080 inside** the container. Your port always comes first.
-  `127.0.0.1` means: only reachable through your https address, not directly.
 
 > **Port 8080, not 80.** This sample listens on port **8080** inside the
 > container, because it runs as a normal user and not as root. If you copy a
@@ -178,7 +177,7 @@ cd ~/mysite
 git pull
 podman build --format docker -t mysite .
 podman rm -f mysite
-podman run -d --name mysite --restart=always -p 127.0.0.1:YOUR-PORT:8080 localhost/mysite
+podman run -d --name mysite --restart=always -p YOUR-PORT:8080 localhost/mysite
 ```
 
 That's: download the changes, build a new image, remove the old container,
@@ -211,7 +210,7 @@ Save in nano with `Ctrl+O`, `Enter`, then quit with `Ctrl+X`. Then build and run
 
 ```bash
 podman build --format docker -t myflask .
-podman run -d --name myflask --restart=always --env-file .env -p 127.0.0.1:YOUR-PORT:8080 localhost/myflask
+podman run -d --name myflask --restart=always --env-file .env -p YOUR-PORT:8080 localhost/myflask
 ```
 
 `--env-file .env` gives your settings to the app. Only one container can use
@@ -314,11 +313,9 @@ You can copy these ideas into your own projects:
 7. **`.gitignore` + `.env`.** Secrets stay on the server and never go to
    GitHub.
 8. **Pinned Python packages** (`flask==3.1.3`). Same reason as point 1.
-9. **Port bound to `127.0.0.1`.** Only the dock.foxi.lu proxy can reach your
-   container; visitors always go through https.
-10. **Automatic check on GitHub.** The workflow in `.github/workflows/`
-    builds both images on every push. A red ❌ in the **Actions** tab means
-    the build is broken, before you even log in to the server.
+9. **Automatic check on GitHub.** The workflow in `.github/workflows/`
+   builds both images on every push. A red ❌ in the **Actions** tab means
+   the build is broken, before you even log in to the server.
 
 ---
 
